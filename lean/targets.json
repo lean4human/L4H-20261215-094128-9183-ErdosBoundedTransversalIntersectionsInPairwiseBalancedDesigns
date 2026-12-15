@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "db08562960ab90fb92be86eeca30130380a232b2fe2d860c432bf022571b4cca",
-      "source": {
-        "revision": "2c1a86a9a3e072ef82d5c62829d4da967f3e8000",
-        "path": "README.md",
-        "sha256": "67014c636f3f28f6b705d7455a94a19c1451e719b84c2c769bb10e8eda24633d",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section VI, item 1, second question on pairwise balanced block designs, printed page 35, archive PDF page 12.",
-        "prior_credit": "Erdős asked the question for pairwise balanced block designs. Jiaxi Nie proved the negative answer. The fixed Lean disproof is recorded by Palomar."
-      },
       "reading": {
         "en": {
           "statement": "For every real $c_1>0$, is there a positive integer $K$ such that every pairwise balanced design on $n$ points with $|A_i|>c_1\\sqrt n$ for each block admits a set $Q$ with $1\\le |Q\\cap A_i|\\le K$ for every block?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于成对平衡设计横截集交数有界的问题",
           "value": "固定横截集交数的统一上界要求，对完整设计范围给出可验的真假命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n 为零时严格的大小条件排除任何块，空块族由空 Q 见证。n 为一时任何允许的块都是同一个单点集。若允许单点块，必有 n 小于 1 除以 c 的平方，可用 Q 等于 S，并按 c 统一吸收这段有限点数范围。含全集块的其余设计只有该块，取一个点即可。",
+        "correspondence": {
+          "conclusion": "每个合格设计存在同一个 Q，与每个块的交均非空，交基数均不超过只依赖于 c₁ 的正整数 K。",
+          "correspondence": "原刊 c₂ 是交基数的闭上界。由任意实数上界可取它的向上取整与 1 的较大者。正整数上界也可作为原刊的实数上界。冻结中英稿和 Lean 同向表达原刊的肯定命题。",
+          "definitions": "将有 n 个点的全集 S 重标号为 Fin n。m 个块由 Fin m 索引，块和横截集都表示为点的有限集合。不同点对必须由唯一一个索引对应的块共同包含。",
+          "hypotheses": "按原刊的正尺度常数理解 c₁。每个块的基数严格大于 c₁ 乘以 n 的平方根，并满足成对平衡的恰好一次条件。",
+          "reviewer": "site-review-TR0cJcE4Ip_WRQhYjv-2sahaiKR5W4ScP3Gq48_fLWg",
+          "scope": "第 1 项首问针对有限平面。本次逐句评审针对第 1 项第二问。第 2 项的计数、在式 (2) 成立前提下的极限及块大小重数问题各自独立。",
+          "source_statement": "原刊第 VI 节第 1 项以“Or more generally”引出独立的完整设计问题。档案 PDF 第 12 页页眉标为 12，送审定位对应期刊印刷第 35 页。"
+        },
+        "dependencies": "以原刊图像及全文、冻结稿、请求引文和固定坐标为证。Lean 文本只导入 Mathlib，声明内使用有限集合、实数平方根、自然数基数和唯一存在。Lean 源文件字节与请求一致，SHA-256 与官方摘要一致。指定 KaTeX 0.19.1 成功渲染中英题面及假设各 8 处公式。",
+        "domains": "c 为实数且取正值，K 为正自然数。点数和块数是自然数，所有块和 Q 均为有限点集。平方根作用于实数化的点数，块交的基数及其上界在自然数中比较。",
+        "evidence": {
+          "audit_sha256": "1d8268fce36aa545717b94d11af6f5c70a69cc001e0b9e1ad2b2c45ec34aa820",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1a89898f938963dde17adf653a95def0cb9ea87f71659b6b47b41f95bba10bf6"
+        },
+        "nonvacuity": "取 c₁ 等于 1、n 等于 3，令三个二点集为三个块。二严格大于三的平方根，每对点恰有一个块。任意横截集至少有两个点并完整包含某个块，因此此例的最小可行上界是 2。",
+        "preparer": "site-publication-2c1a86a9a3e072ef82d5c62829d4da967f3e8000",
+        "reviewer": "site-review-TR0cJcE4Ip_WRQhYjv-2sahaiKR5W4ScP3Gq48_fLWg",
+        "source_sha256": "67014c636f3f28f6b705d7455a94a19c1451e719b84c2c769bb10e8eda24633d",
+        "target_digest": "db08562960ab90fb92be86eeca30130380a232b2fe2d860c432bf022571b4cca"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section VI, item 1, second question on pairwise balanced block designs, printed page 35, archive PDF page 12.",
+        "path": "README.md",
+        "prior_credit": "Erdős asked the question for pairwise balanced block designs. Jiaxi Nie proved the negative answer. The fixed Lean disproof is recorded by Palomar.",
+        "revision": "2c1a86a9a3e072ef82d5c62829d4da967f3e8000",
+        "sha256": "67014c636f3f28f6b705d7455a94a19c1451e719b84c2c769bb10e8eda24633d"
+      },
+      "state": "ready",
+      "target_digest": "db08562960ab90fb92be86eeca30130380a232b2fe2d860c432bf022571b4cca"
     }
   }
 }
