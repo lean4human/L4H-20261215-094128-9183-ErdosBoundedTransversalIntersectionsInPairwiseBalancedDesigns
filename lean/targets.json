@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-094128-9183-ErdosBoundedTransversalIntersectionsInPairwiseBalancedDesigns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "db08562960ab90fb92be86eeca30130380a232b2fe2d860c432bf022571b4cca",
+      "source": {
+        "revision": "fa9698f6225c6ab738ae01115cffdf3aebf27e3b",
+        "path": "README.md",
+        "sha256": "8d0d8d822b80dc4bede275d188843f14fb01aa4c06f98f080239afeb11dc5c33",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section VI, item 1, second question on pairwise balanced block designs, printed page 35, archive PDF page 12.",
+        "prior_credit": "Erdős asked the question for pairwise balanced block designs. Jiaxi Nie proved the negative answer. The fixed Lean disproof is recorded by Palomar."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every real $c_1>0$, is there a positive integer $K$ such that every pairwise balanced design on $n$ points with $|A_i|>c_1\\sqrt n$ for each block admits a set $Q$ with $1\\le |Q\\cap A_i|\\le K$ for every block?",
+          "title": "Erdős’s bounded transversal intersection question for pairwise balanced designs",
+          "value": "The fixed assertion distinguishes the behavior of full designs from the finite-plane special case and states exactly the uniform transversal bound."
+        },
+        "zh": {
+          "statement": "对每个实数 $c_1>0$，是否存在一个正整数 $K$，使得任意在 $n$ 个点上的成对平衡设计只要每个块都满足 $|A_i|>c_1\\sqrt n$，就有一个点集 $Q$ 满足对每个块都有 $1\\le |Q\\cap A_i|\\le K$？",
+          "title": "埃尔德什关于成对平衡设计横截集交数有界的问题",
+          "value": "固定横截集交数的统一上界要求，对完整设计范围给出可验的真假命题。"
+        }
+      }
+    }
+  }
 }
