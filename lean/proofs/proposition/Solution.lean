@@ -1,5 +1,5 @@
 import Target
-import Modules.BlockDesignDisproof
+import BlockDesign.Disproof
 
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro target
