@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原刊使用实数常数上界的写法。将上界向上取整并至少取 1 保持所有整数交数的上界，也使空块族的边界与正整数写法相容。",
+      "clause": "uniform-bound",
+      "conclusion": "主张对于已定 c₁ 可统一选择 K，再逐个设计满足横截集要求。若否证，须给出某个固定正 c₁，使每个候选上界都有反例设计。",
+      "definitions": "原刊用 S 表示全集，用 c₂ 表示交数上界。Lean 以 Fin n 统一标号点，并以正自然数 K 表示该上界。",
+      "dependencies": "点若由任意有限全集给出，可沿与 Fin n 的双射运送块、横截集及交基数。上界的整数化只使用交数的整数性。",
+      "hypotheses": "c₁ 是正的尺度常数。原刊在设计的条件句中给出两项适用条件，分别是成对平衡和每个块超过给定尺度。",
+      "nonvacuity": "对 c₁ 等于 1，三点三块的二元块设计符合条件，且统一上界必须至少为 2，说明常数的选择会约束真实例子。",
+      "quantifiers": "每个正实数 c₁ 先选一个 K，随后才量化点数 n、块数 m 及块族。因此 K 只可依赖 c₁，Q 可依赖整个设计。",
+      "scope_and_credit": "这一层量词属于埃尔德什第 1 项第二问。首句针对有限平面所问的绝对常数是同项中的另一个问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "点数至多为一时无不同点对。相同且至少含两点的重复块会破坏唯一性。允许的重复单点块可去重，且不会改变逐块交数约束。",
+      "clause": "pair-coverage",
+      "conclusion": "满足恰好一次的完整成对覆盖时才要求存在带统一上界的横截集。漏掉一个点对的部分设计不满足此前提。",
+      "definitions": "块是 Fin n 的有限子集。存在唯一索引表达两个点共同属于恰好一个块，调换两点的顺序保持同一条件。",
+      "dependencies": "原刊第 VI 节前文描述 r 等于 2 时每对点恰在一个块中。这里允许块大小变化，并保留这一成对条件。",
+      "hypotheses": "不同点是块存在唯一性的适用前提。此条件与逐块基数门槛共同限定哪些完整成对平衡设计进入结论。",
+      "nonvacuity": "取三点上的全部三个二点子集，则每个点对的唯一块就是该点对本身。删掉任一块便漏掉相应点对。",
+      "quantifiers": "任意两个不同的点都量化在内。每个这样的点对分别存在唯一的块索引，该索引可随点对改变。",
+      "scope_and_credit": "原刊和题稿的对象都是完整成对平衡设计。Bloom 的索引引文把这一版本定位为其第 664 号条目所列的完整设计变体。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n 等于 4 且 c₁ 等于 1 时，大小恰为 2 的块达到等号而被排除。空块也无法通过任何非负点数下的严格式。",
+      "clause": "block-size",
+      "conclusion": "对于每个块都通过门槛且成对平衡的设计，结论才要求存在一份 Q，在同一个 K 下满足逐块交数条件。",
+      "definitions": "Lean 将点数 n 及块基数都解释为实数。Real.sqrt 直接表达原刊的 n 的二分之一次幂。",
+      "dependencies": "平方根的参数是点数 n，基数的实数强制转换保留原不等式。固定引文把 Nie 的否证定位为具有大块的设计族。",
+      "hypotheses": "门槛是块基数严格大于 c₁ 乘以点数平方根。等于门槛的块不合格，且阈值的尺度由点数而非块数决定。",
+      "nonvacuity": "当 n 等于 3 且 c₁ 等于 1 时，二点块严格通过门槛。三个这样的块可以同时满足完整点对覆盖。",
+      "quantifiers": "先定 c₁，再对任给设计的每个块逐一要求大小条件。所有块使用同一个由 c₁ 与该设计点数决定的阈值。",
+      "scope_and_credit": "平方根尺度来自原刊第 1 项第二问。Nie 的后续否证和其增长界在送审引文中另有署名，目标只陈述原问的门槛及统一上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "按子集包含读原刊的 Q ⊂ S，空块族可取空 Q。有块时空 Q 无法见证。若要求真子集且各块至少有两点，从碰巧等于 S 的见证删去一点，仍击中每块且上界继续成立。",
+      "clause": "transversal",
+      "conclusion": "同一个横截集须击中每块，且其中任何一块与它的交数都不得超过 K。这等价于询问所有合格设计的最小可行最大交数是否有统一上界。",
+      "definitions": "Q 是全集内的有限点集。有限交集的 Nonempty 等价于交基数至少为 1，第二合取直接表达基数至多为 K。",
+      "dependencies": "有限集交的基数判定连接非空性与 1 的下界。上界可沿点集重标号保留。冻结 Lean 文件声明的是正向命题，后续否证是对该类问题的外部引用。",
+      "hypotheses": "Q 的存在性以完整点对覆盖和全部块通过严格大小门槛为前提。K 的正性在量化设计之前给出。",
+      "nonvacuity": "三点二元块设计中，任选两个点所得 Q 与各块的交数为 1 或 2。单点会漏掉一个块，K 等于 1 也无法满足。",
+      "quantifiers": "在给定设计并满足两个前提后选一个 Q。两个全称条件都作用于这同一个 Q 的每个块交。",
+      "scope_and_credit": "原刊将这一逐块要求归于埃尔德什的问法。请求分别引用 Nie 的书面否证、Formal Conjectures 的外部变体和 Mira Leung 的固定否证，后者列为 Palomar 记录 PALOMAR-2026-12-09-000060 第 1 版。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1a89898f938963dde17adf653a95def0cb9ea87f71659b6b47b41f95bba10bf6",
+  "repository": "lean4human/L4H-20261215-094128-9183-ErdosBoundedTransversalIntersectionsInPairwiseBalancedDesigns",
+  "reviewer_operation": "site-review-TR0cJcE4Ip_WRQhYjv-2sahaiKR5W4ScP3Gq48_fLWg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "页图与档案全文在第 VI 节第 1 项第二问一致。原文从“Or more generally”起，依次给出 c₁ 对应 c₂、点集大小 n、完整成对平衡设计、严格的平方根块门槛、点集内的 Q 及逐块闭区间。四个条款覆盖这一整问，中英文的题面和假设相同。有限平面首问在它之前。原页后续第 2 项的极限建议明写以式 (2) 成立为前提，该建议属于另一题。原刊署名、文章标题及段落内容与请求的主引文相符。分类中，组合数学标记主题，研究论文标记期刊来源，开放问题标记 1981 年原文的陈述形式，Erdős 问题标记集合。后来结论的署名、外部定理行号和 Palomar 记录号依据送审引文，评审依据限于点名材料。",
+  "source_digest": "67014c636f3f28f6b705d7455a94a19c1451e719b84c2c769bb10e8eda24633d",
+  "target_id": "proposition"
+}
